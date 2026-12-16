@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A paste on Chipka Do</title>
+<meta name="description" content="Someone shared this with you on Chipka Do.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="A paste on Chipka Do">
+<meta property="og:description" content="Someone shared this with you on Chipka Do.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{URL}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/view.js"></script>
+</head>
+<body data-maxkb="{{MAXKB}}">
+<header class="top"><a class="brand" href="/"><img src="/img/icon.svg" alt="" width="38" height="38">Chipka Do</a><nav><a href="/mine">My pastes</a><a href="/docs">Terminal and API</a><a href="/about">About</a><button id="theme" type="button">Dark</button></nav></header>
+<main class="read">
+  <section id="maker" class="maker" hidden></section>
+  <p id="burnt" class="flyer burnt" role="status" hidden><b>This is the only copy.</b> It is already deleted from the server. Copy or download it before you close this page.</p>
+  <section id="gate" class="sheet gone"><p>Opening the paste</p><noscript><p>This page needs JavaScript. Add /raw before the id in the link to read the plain text.</p></noscript></section>
+  <article id="paste" class="sheet" hidden>
+    <div class="line"><div class="name"><h1 id="title"></h1><p id="meta"></p></div><div id="tools" class="acts"></div></div>
+    <div id="tabs"></div>
+    <div id="body"></div>
+  </article>
+  <p id="foot" class="foot"><span id="hint" hidden>Click a line number to link to it. Hold Shift and click another to link to a range.</span> <button id="report" type="button">Report this paste</button></p>
+  <dialog id="qr"><h2>Scan to open</h2><canvas id="qrpic" role="img" aria-label="QR code of this link"></canvas><button class="btn" type="button" data-close>Close</button></dialog>
+  <dialog id="reportbox"><h2>Report this paste</h2><label for="why">What is wrong with it?</label><textarea id="why" maxlength="300" rows="3" placeholder="For example: it shows someone's private data"></textarea><p id="reportsay" role="status"></p><div class="acts"><button id="sendreport" class="btn main" type="button">Send report</button><button class="btn" type="button" data-close>Close</button></div></dialog>
+</main>
+<footer><div><p class="brand">Chipka Do</p><nav aria-label="Footer"><a href="/">New paste</a><a href="/mine">My pastes</a><a href="/docs">Terminal and API</a><a href="/about">About and rules</a></nav><p>Built by <a href="https://prahladsingh.in" rel="noopener">Prahlad Singh</a></p></div></footer>
+</body>
+</html>

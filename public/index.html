@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipka Do: share your error log, not your passwords</title>
+<meta name="description" content="Share code, logs and errors with a link. Chipka Do finds passwords, API keys and phone numbers before you share, and the paste deletes itself.">
+<meta property="og:title" content="Chipka Do: share your error log, not your passwords">
+<meta property="og:description" content="Share code, logs and errors with a link. Chipka Do finds passwords, API keys and phone numbers before you share, and the paste deletes itself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}/">
+<meta property="og:image" content="{{URL}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/editor.js"></script>
+</head>
+<body data-maxkb="{{MAXKB}}">
+<header class="top"><a class="brand" href="/"><img src="/img/icon.svg" alt="" width="38" height="38">Chipka Do</a><nav><a href="/mine">My pastes</a><a href="/docs">Terminal and API</a><a href="/about">About</a><button id="theme" type="button">Dark</button></nav></header>
+<main class="home">
+  <section class="hero">
+    <div><h1 id="head">Share your error log without sharing your passwords</h1><p id="sub">Paste it here. Passwords, keys and phone numbers are found before anything leaves your browser.</p></div>
+    <p class="notice" lang="hi" aria-hidden="true">यहाँ पोस्टर चिपकाना मना है<small>आज्ञा से</small></p>
+  </section>
+  <div class="board"><i class="scrap s1" aria-hidden="true"></i><i class="scrap s2" aria-hidden="true"></i>
+  <form id="form" class="sheet" autocomplete="off">
+    <div id="tools" class="line">
+      <input id="title" class="title" maxlength="100" placeholder="Title (optional)" aria-label="Title">
+      <div class="choice" role="group" aria-label="Kind of paste"><button id="one" type="button" aria-pressed="true">One paste</button><button id="two" type="button" aria-pressed="false">Compare two</button></div>
+      <button id="pick" class="btn" type="button">Open a file</button><input id="file" type="file" hidden>
+    </div>
+    <div id="pads" class="pads"><textarea id="text" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Your paste" placeholder="Paste code, a log or an error here"></textarea><div id="otherpad" hidden><textarea id="other" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Second version" placeholder="Second version"></textarea></div></div>
+    <p id="samples" class="samples">Or try an example: <button type="button" data-sample="log">error log</button> <button type="button" data-sample="json">JSON</button> <button type="button" data-sample="markdown">Markdown</button> <button type="button" data-sample="compare">two versions</button></p>
+    <div id="flyer" class="flyer" role="status" hidden></div>
+    <div class="options">
+      <div id="langbox"><label for="lang">Type</label><select id="lang"><option value="auto">Find it automatically</option></select></div>
+      <div id="newonly">
+        <div><label for="expire">Delete after</label><select id="expire"><option value="10m">10 minutes</option><option value="1h">1 hour</option><option value="1d">1 day</option><option value="7d" selected>7 days</option><option value="30d">30 days</option></select></div>
+        <div><label for="password">Password (optional)</label><input id="password" type="password" maxlength="200" autocomplete="new-password"></div>
+        <label class="tick"><input id="once" type="checkbox"> Delete after one read</label>
+      </div>
+    </div>
+    <p id="oncehelp" class="plain" hidden>The first person who opens it is the only one who can read it. WhatsApp and Slack previews do not count as a read.</p>
+    <div class="acts end"><button id="go" class="btn main big" type="submit">Chipka do</button><span id="size" class="soft">Creates a link. No login needed.</span><p id="say" role="status"></p></div>
+  </form>
+  </div>
+  <noscript><p class="sheet">This page needs JavaScript. You can still paste from a terminal: <code>curl --data-binary @file.txt {{URL}}</code></p></noscript>
+
+  <section class="wallrow">
+    <div class="poster yellow"><h2>From your terminal</h2><p>Send a file and get a link back. Secrets are hidden here too.</p><pre><code id="cmd">cat error.log | curl --data-binary @- {{URL}}</code></pre><div class="acts"><button class="btn dark" type="button" data-copy="cmd">Copy command</button><a href="/docs">All options</a></div></div>
+    <div class="paint"><h2>What gets caught</h2><ul><li>Passwords and database links</li><li>AWS, Google, GitHub, Stripe, Razorpay and AI keys</li><li>Login tokens, cookies and private keys</li><li>Emails, phone numbers and UPI IDs</li><li>Aadhaar, PAN and card numbers</li></ul><p>It finds most of them, not all. Always read your paste once before you share it.</p></div>
+  </section>
+</main>
+<footer><div><p class="brand">Chipka Do</p><nav aria-label="Footer"><a href="/">New paste</a><a href="/mine">My pastes</a><a href="/docs">Terminal and API</a><a href="/about">About and rules</a></nav><p>Built by <a href="https://prahladsingh.in" rel="noopener">Prahlad Singh</a></p></div></footer>
+</body>
+</html>

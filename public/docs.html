@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal and API | Chipka Do</title>
+<meta name="description" content="Create a paste from your terminal or your own code. No key and no sign-up.">
+<meta property="og:title" content="Terminal and API | Chipka Do">
+<meta property="og:description" content="Create a paste from your terminal or your own code. No key and no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}/docs">
+<meta property="og:image" content="{{URL}}/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/ui.js"></script>
+</head>
+<body data-maxkb="{{MAXKB}}">
+<header class="top"><a class="brand" href="/"><img src="/img/icon.svg" alt="" width="38" height="38">Chipka Do</a><nav><a href="/mine">My pastes</a><a href="/docs" aria-current="page">Terminal and API</a><a href="/about">About</a><button id="theme" type="button">Dark</button></nav></header>
+<main class="read"><div class="sheet doc">
+<h1>Terminal and API</h1>
+<p>No key and no sign-up. Always write <code>https://</code>, because <code>curl</code> does not follow the redirect without it.</p>
+<h2>Paste from a terminal</h2>
+<pre><code id="c1">cat error.log | curl --data-binary @- {{URL}}</code></pre><button class="btn small" type="button" data-copy="c1">Copy</button>
+<p>You get this back. The link is always on the first line.</p>
+<pre><code>{{URL}}/aB3dE5gH7k
+Hid 2 secrets: 1 password, 1 email
+Edit or delete: {{URL}}/edit/aB3dE5gH7k#your-edit-key</code></pre>
+<p>Here your text reaches our server first, and the secrets are hidden there before it is saved. On the website they are hidden in your browser.</p>
+<h2>Options</h2>
+<div class="scroll"><table>
+<tr><th>Add to the link</th><th>What it does</th></tr>
+<tr><td><code>?expire=1h</code></td><td><code>10m</code>, <code>1h</code>, <code>1d</code>, <code>7d</code> or <code>30d</code>. Without it: 7 days</td></tr>
+<tr><td><code>?burn=1</code></td><td>Delete after one read</td></tr>
+<tr><td><code>?lang=python</code></td><td>Set the type yourself</td></tr>
+<tr><td><code>?title=My+log</code></td><td>Add a title</td></tr>
+<tr><td><code>?hide=0</code></td><td>Do not hide secrets</td></tr>
+</table></div>
+<p>For a password, send a header. Put quotes around the link when you use <code>&amp;</code>.</p>
+<pre><code id="c2">curl --data-binary @app.log -H "X-Password: chai" "{{URL}}?expire=1h&amp;lang=log"</code></pre><button class="btn small" type="button" data-copy="c2">Copy</button>
+<h2>Read plain text</h2>
+<pre><code>curl {{URL}}/raw/aB3dE5gH7k
+curl -H "X-Password: chai" {{URL}}/raw/aB3dE5gH7k</code></pre>
+<h2>JSON API</h2>
+<div class="scroll"><table>
+<tr><th>Request</th><th>What it does</th></tr>
+<tr><td><code>POST /api/pastes</code></td><td>Makes a paste</td></tr>
+<tr><td><code>GET /api/pastes/:id</code></td><td>Reads it. For a one-time or locked paste you get only its details</td></tr>
+<tr><td><code>POST /api/pastes/:id/open</code></td><td>Opens a one-time or locked paste. Send <code>{"password": "..."}</code>, or <code>{}</code> if it has none</td></tr>
+<tr><td><code>PUT /api/pastes/:id</code></td><td>Changes it. Needs the <code>X-Edit-Key</code> header</td></tr>
+<tr><td><code>DELETE /api/pastes/:id</code></td><td>Deletes it. Needs the <code>X-Edit-Key</code> header</td></tr>
+</table></div>
+<pre><code>const r = await fetch('{{URL}}/api/pastes', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    text: 'npm ERR! missing script: build',
+    title: 'Build failed',   // optional
+    lang: 'auto',            // optional
+    expire: '1d',            // optional
+    burn: false,             // optional
+    password: '',            // optional
+    other: '',               // optional, a second version to compare
+    hide: true               // optional, false keeps secrets visible
+  })
+});
+const { url, raw, editKey, expiresAt, hidden } = await r.json();</code></pre>
+<p>Send requests from a server or a script. Other websites cannot call this API from a browser.</p>
+<h2>Limits</h2>
+<ul><li>{{MAXKB}} KB for one paste, text only</li><li>20 new pastes a minute, 300 a day and 20 MB a day</li><li>15 password tries a minute</li></ul>
+<p>Over the limit you get the status <code>429</code>. Wait a little and try again.</p>
+</div></main>
+<footer><div><p class="brand">Chipka Do</p><nav aria-label="Footer"><a href="/">New paste</a><a href="/mine">My pastes</a><a href="/docs">Terminal and API</a><a href="/about">About and rules</a></nav><p>Built by <a href="https://prahladsingh.in" rel="noopener">Prahlad Singh</a></p></div></footer>
+</body>
+</html>

@@ -24,7 +24,10 @@
 <h1>Terminal and API</h1>
 <p>No key and no sign-up. Always write <code>https://</code>, because <code>curl</code> does not follow the redirect without it.</p>
 <h2>Paste from a terminal</h2>
-<pre><code id="c1">cat error.log | curl --data-binary @- {{URL}}</code></pre><button class="btn small" type="button" data-copy="c1">Copy</button>
+<pre><code id="c1">curl --data-binary "@error.log" {{URL}}</code></pre><button class="btn small" type="button" data-copy="c1">Copy</button>
+<p>This works on Windows, Mac and Linux. Run it in the folder that has the file. In PowerShell, write <code>curl.exe</code> instead of <code>curl</code>.</p>
+<p>To send what a command prints, without a file:</p>
+<pre><code id="c3">npm run build 2&gt;&amp;1 | curl --data-binary @- {{URL}}</code></pre><button class="btn small" type="button" data-copy="c3">Copy</button>
 <p>You get this back. The link is always on the first line.</p>
 <pre><code>{{URL}}/aB3dE5gH7k
 Hid 2 secrets: 1 password, 1 email
@@ -40,7 +43,7 @@ Edit or delete: {{URL}}/edit/aB3dE5gH7k#your-edit-key</code></pre>
 <tr><td><code>?hide=0</code></td><td>Do not hide secrets</td></tr>
 </table></div>
 <p>For a password, send a header. Put quotes around the link when you use <code>&amp;</code>.</p>
-<pre><code id="c2">curl --data-binary @app.log -H "X-Password: chai" "{{URL}}?expire=1h&amp;lang=log"</code></pre><button class="btn small" type="button" data-copy="c2">Copy</button>
+<pre><code id="c2">curl --data-binary "@app.log" -H "X-Password: chai" "{{URL}}?expire=1h&amp;lang=log"</code></pre><button class="btn small" type="button" data-copy="c2">Copy</button>
 <h2>Read plain text</h2>
 <pre><code>curl {{URL}}/raw/aB3dE5gH7k
 curl -H "X-Password: chai" {{URL}}/raw/aB3dE5gH7k</code></pre>

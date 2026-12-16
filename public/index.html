@@ -50,7 +50,7 @@
   <noscript><p class="sheet">This page needs JavaScript. You can still paste from a terminal: <code>curl --data-binary @file.txt {{URL}}</code></p></noscript>
 
   <section class="wallrow">
-    <div class="poster yellow"><h2>From your terminal</h2><p>Send a file and get a link back. Secrets are hidden here too.</p><pre><code id="cmd">cat error.log | curl --data-binary @- {{URL}}</code></pre><div class="acts"><button class="btn dark" type="button" data-copy="cmd">Copy command</button><a href="/docs">All options</a></div></div>
+    <div class="poster yellow"><h2>From your terminal</h2><p>Send a file and get a link back. Secrets are hidden here too.</p><pre><code id="cmd">curl --data-binary "@error.log" {{URL}}</code></pre><div class="acts"><button class="btn dark" type="button" data-copy="cmd">Copy command</button><a href="/docs">All options</a></div></div>
     <div class="paint"><h2>What gets caught</h2><ul><li>Passwords and database links</li><li>AWS, Google, GitHub, Stripe, Razorpay and AI keys</li><li>Login tokens, cookies and private keys</li><li>Emails, phone numbers and UPI IDs</li><li>Aadhaar, PAN and card numbers</li></ul><p>It finds most of them, not all. Always read your paste once before you share it.</p></div>
   </section>
 </main>
